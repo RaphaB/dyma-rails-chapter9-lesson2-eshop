@@ -1,0 +1,259 @@
+<!-- Breadcrumb -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+  <nav class="flex" aria-label="Breadcrumb">
+    <ol class="flex items-center space-x-2">
+      <li><%= link_to "Accueil", root_path, class: "text-gray-500 hover:text-gray-700" %></li>
+      <li><span class="text-gray-400">/</span></li>
+      <li><%= link_to "Produits", products_path, class: "text-gray-500 hover:text-gray-700" %></li>
+      <li><span class="text-gray-400">/</span></li>
+      <li><%= link_to @product.category.name, products_path, class: "text-gray-500 hover:text-gray-700" %></li>
+      <li><span class="text-gray-400">/</span></li>
+      <li><span class="text-gray-900 font-semibold"><%= @product.name %></span></li>
+    </ol>
+  </nav>
+</div>
+
+<!-- Product Detail -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Image Gallery -->
+    <div>
+      <!-- Main Image -->
+      <div class="bg-white rounded-lg shadow-lg p-4 mb-4">
+        <div class="aspect-square bg-gray-200 rounded-lg flex items-center justify-center">
+          <span class="text-gray-400">Image principale</span>
+        </div>
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="grid grid-cols-4 gap-4">
+        <div class="bg-white rounded-lg shadow p-2 cursor-pointer border-2 border-indigo-600">
+          <div class="aspect-square bg-gray-200 rounded flex items-center justify-center">
+            <span class="text-xs text-gray-400">1</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-2 cursor-pointer hover:border-2 hover:border-indigo-400">
+          <div class="aspect-square bg-gray-200 rounded flex items-center justify-center">
+            <span class="text-xs text-gray-400">2</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-2 cursor-pointer hover:border-2 hover:border-indigo-400">
+          <div class="aspect-square bg-gray-200 rounded flex items-center justify-center">
+            <span class="text-xs text-gray-400">3</span>
+          </div>
+        </div>
+        <div class="bg-white rounded-lg shadow p-2 cursor-pointer hover:border-2 hover:border-indigo-400">
+          <div class="aspect-square bg-gray-200 rounded flex items-center justify-center">
+            <span class="text-xs text-gray-400">4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div>
+      <div class="bg-white rounded-lg shadow-lg p-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2"><%= @product.name %></h1>
+
+        <!-- Rating -->
+        <% rating = @product.reviews.average(:rating).to_f %>
+        <% yellow_star = rating.round %>
+        <% gray_star = 5 - yellow_star %>
+
+        <div class="flex items-center mb-4">
+          <div class="flex text-yellow-400">
+            <% yellow_star.times do %>
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+              </svg>
+            <% end %>
+
+            <% gray_star.times do %>
+              <svg class="w-5 h-5 text-gray-300 fill-current" viewBox="0 0 20 20">
+                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+              </svg>
+            <% end %>
+          </div>
+          <span class="ml-2 text-gray-600"><%= rating.round(1) %>/5 (<%= @product.reviews.length %> avis)</span>
+        </div>
+
+        <!-- Price -->
+        <div class="mb-6">
+          <span class="text-4xl font-bold text-indigo-600"><%= number_with_delimiter(@product.price, delimiter: " ") %>
+            €</span>
+        </div>
+
+        <!-- Stock Status -->
+        <div class="mb-6">
+          <div class="flex items-center">
+            <% if @product.stock_quantity > 0 %>
+              <svg class="w-5 h-5 text-green-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-green-600 font-semibold">En stock</span>
+            <% else %>
+              <svg class="w-5 h-5 text-red-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span class="text-red-600 font-semibold">Rupture</span>
+            <% end %>
+            <span class="text-gray-600 ml-2">(<%= @product.stock_quantity %> unités disponibles)</span>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Description</h3>
+          <p class="text-gray-700 leading-relaxed">
+            <%= @product.description %>
+          </p>
+        </div>
+
+        <!-- Specifications -->
+        <div class="mb-6">
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Caractéristiques</h3>
+          <ul class="space-y-2 text-gray-700">
+            <% @product.caracteristics.each do |caracteristic| %>
+              <li class="flex items-start">
+                <svg class="w-5 h-5 text-indigo-600 mr-2 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                <%= caracteristic %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+
+        <!-- Quantity -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-900 mb-2">Quantité</label>
+          <div class="flex items-center space-x-4">
+            <button class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"></path>
+              </svg>
+            </button>
+            <input type="number" value="1" min="1" max="15" class="w-20 px-4 py-2 text-center border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button class="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center hover:bg-gray-50">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <button class="w-full bg-indigo-600 text-white py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition flex items-center justify-center">
+          <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+          Ajouter au panier
+        </button>
+
+        <!-- Additional Info -->
+        <div class="mt-6 pt-6 border-t border-gray-200">
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div>
+              <svg class="w-8 h-8 mx-auto text-indigo-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
+              </svg>
+              <p class="text-sm text-gray-600">Livraison gratuite</p>
+            </div>
+            <div>
+              <svg class="w-8 h-8 mx-auto text-indigo-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+              <p class="text-sm text-gray-600">Garantie 2 ans</p>
+            </div>
+            <div>
+              <svg class="w-8 h-8 mx-auto text-indigo-600 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 15v-1a4 4 0 00-4-4H8m0 0l3 3m-3-3l3-3m9 14V5a2 2 0 00-2-2H6a2 2 0 00-2 2v16l4-2 4 2 4-2 4 2z"></path>
+              </svg>
+              <p class="text-sm text-gray-600">Retour 30 jours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Section -->
+  <div class="mt-12 bg-white rounded-lg shadow-lg p-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Avis clients</h2>
+
+    <!-- Review Summary -->
+    <div class="flex items-start gap-8 mb-8 pb-8 border-b border-gray-200">
+      <div class="text-center">
+        <div class="text-5xl font-bold text-indigo-600 mb-2"><%= rating.round(1) %></div>
+        <div class="flex text-yellow-400 mb-2 justify-center">
+          <% yellow_star.times do %>
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20">
+              <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+            </svg>
+          <% end %>
+
+          <% gray_star.times do %>
+            <svg class="w-5 h-5 text-gray-300 fill-current" viewBox="0 0 20 20">
+              <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+            </svg>
+          <% end %>
+        </div>
+        <div class="text-sm text-gray-600"><%= @product.reviews.length %> avis</div>
+      </div>
+
+      <div class="flex-1">
+        <div class="space-y-2">
+          <% (5..1).step(-1).each do |i| %>
+            <% nb_reviews = @product.reviews.count { |review| review.rating == i } %>
+            <% prct = (nb_reviews.to_f / @product.reviews.length * 100).round %>
+
+            <div class="flex items-center">
+              <span class="text-sm text-gray-600 w-12"><%= i %>★</span>
+              <div class="flex-1 h-3 bg-gray-200 rounded-full mx-3">
+                <div class="h-full bg-yellow-400 rounded-full" style="width: <%= prct %>%"></div>
+              </div>
+              <span class="text-sm text-gray-600 w-12"><%= nb_reviews %></span>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Review Button -->
+    <div class="mb-6">
+      <%= link_to "Laisser un avis", new_product_review_path(@product), class: "bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition" %>
+    </div>
+
+    <!-- Reviews List -->
+    <div class="space-y-6">
+      <% @product.reviews.each_with_index do |review, i| %>
+        <div class="<%= "border-t border-gray-200" if i != 0 %> pt-6">
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <div class="font-semibold text-gray-900"><%= review.user.full_name %></div>
+              <div class="flex text-yellow-400 mt-1">
+                <% rating = review.rating %>
+                <% gray_star = 5 - rating %>
+                <% rating.times do %>
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20">
+                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                  </svg>
+                <% end %>
+
+                <% gray_star.times do %>
+                  <svg class="w-4 h-4 text-gray-300 fill-current" viewBox="0 0 20 20">
+                    <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                  </svg>
+                <% end %>
+              </div>
+            </div>
+            <div class="text-sm text-gray-500">le <%= review.created_at.strftime("%d/%m/%Y") %></div>
+          </div>
+          <p class="text-gray-700 leading-relaxed">
+            <%= review.comment %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

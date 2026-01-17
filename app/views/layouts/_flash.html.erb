@@ -1,0 +1,32 @@
+<% if flash.any? %>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+    <% flash.each do |type, message| %>
+      <%
+        case type.to_sym
+        when :notice, :success
+          alert_classes = "bg-green-50 border-green-500 text-green-800"
+          icon_color = "text-green-500"
+          icon = "✓"
+        when :alert, :error
+          alert_classes = "bg-red-50 border-red-500 text-red-800"
+          icon_color = "text-red-500"
+          icon = "✕"
+        when :warning
+          alert_classes = "bg-yellow-50 border-yellow-500 text-yellow-800"
+          icon_color = "text-yellow-500"
+          icon = "⚠"
+        else
+          alert_classes = "bg-blue-50 border-blue-500 text-blue-800"
+          icon_color = "text-blue-500"
+          icon = "ℹ"
+        end
+      %>
+      <div class="<%= alert_classes %> border-l-4 p-4 mb-4 rounded shadow-sm">
+        <div class="flex items-start">
+          <span class="<%= icon_color %> text-xl font-bold mr-3"><%= icon %></span>
+          <p class="flex-1"><%= message %></p>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>
